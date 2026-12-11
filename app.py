@@ -419,49 +419,121 @@ STRINGS = {
 # ======================================================================
 #  THEME CSS
 # ======================================================================
+# Pro design system (11 Dec 2026, user feedback from phone screenshots):
+# the old dark theme washed text out — metric values and table cells
+# rendered in dim grey on dark blue. Rules now: pure-white headings and
+# metric values, bright body text, solid high-contrast highlight banners
+# (dark text on bright amber, never pale yellow on dark), risk-band accent
+# colours (low green / moderate amber / high orange / very-high red), and
+# tables that never break words mid-word on a phone.
 DARK_CSS = """
 <style>
-.stApp { background: linear-gradient(180deg, #06121f 0%, #0a2238 100%); color: #e8f1f8; }
-.fg-header { background: linear-gradient(135deg, #0a3d62 0%, #0c5b8f 55%, #0891b2 100%);
+.stApp { background: linear-gradient(180deg, #04101d 0%, #072238 100%); color: #f2f8fc; }
+.stApp p, .stApp li, .stApp span, .stApp div { color: #eaf4fa; }
+h1, h2, h3 { color: #ffffff !important; }
+.fg-header { background: linear-gradient(135deg, #063a5e 0%, #0b6ea6 55%, #0aa5c2 100%);
     padding: 26px 30px; border-radius: 16px; color: #fff; margin-bottom: 16px;
-    box-shadow: 0 8px 24px rgba(8,145,178,.25); }
-.fg-header h1 { margin: 0; font-size: 2.1rem; letter-spacing: .5px; }
-.fg-header p { margin: 8px 0 0 0; opacity: .92; font-size: 1rem; }
-.fg-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 10px 28px rgba(10,165,194,.35); border: 1px solid rgba(255,255,255,.18); }
+.fg-header h1 { margin: 0; font-size: 2.1rem; letter-spacing: .5px; color: #fff !important; }
+.fg-header p { margin: 8px 0 0 0; color: #eaf7ff; font-size: 1rem; }
+.fg-card { background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.16);
     border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.fg-demo { background: rgba(255,193,7,.12); border: 1px solid rgba(255,193,7,.45); color: #ffd970;
-    padding: 10px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
-.fg-note { background: rgba(255,193,7,.10); border-left: 4px solid #ffc107; color: #ffe08a;
-    padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
-.fg-footer { text-align: center; color: #8fa9bd; font-size: .82rem; margin-top: 26px;
-    padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
-[data-testid="stMetric"] { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.1);
+.fg-card h3 { color: #ffffff !important; border-bottom: 3px solid #0aa5c2;
+    padding-bottom: 8px; }
+.fg-demo { background: #fbbf24; border: 1px solid #f59e0b; color: #1c1005;
+    padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: 700; }
+.fg-note { background: #fde68a; border-left: 5px solid #d97706; color: #1c1005;
+    padding: 12px 14px; border-radius: 8px; margin: 12px 0; font-weight: 600; }
+.fg-note b, .fg-demo b { color: #1c1005; }
+.fg-footer { text-align: center; color: #b9d2e2; font-size: .82rem; margin-top: 26px;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); }
+[data-testid="stMetric"] { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+    border: 1px solid rgba(255,255,255,.18); border-top: 3px solid #0aa5c2;
     border-radius: 12px; padding: 12px 14px; }
-[data-testid="stMetricLabel"] { color: #9fc3d8; }
-section[data-testid="stSidebar"] { background: #081827; }
+[data-testid="stMetricLabel"] { color: #a8d4ea !important; font-weight: 600; }
+[data-testid="stMetricValue"] { color: #ffffff !important; font-weight: 800; font-size: 1.9rem; }
+section[data-testid="stSidebar"] { background: #061625; }
+section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] span { color: #eaf4fa; }
+/* Pro tables: bright text, no mid-word breaks, coloured header */
+table.fg-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+table.fg-table th { background: #0b6ea6; color: #ffffff; text-align: left;
+    padding: 10px 12px; font-weight: 700; white-space: nowrap; }
+table.fg-table td { color: #f2f8fc; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.14);
+    word-break: normal; overflow-wrap: break-word; vertical-align: top; }
+table.fg-table tr:nth-child(even) td { background: rgba(255,255,255,.05); }
+/* Risk-band accents: low green, moderate amber, high orange, very-high red */
+.fg-risk-low { border-left: 6px solid #22c55e !important; }
+.fg-risk-moderate { border-left: 6px solid #eab308 !important; }
+.fg-risk-high { border-left: 6px solid #f97316 !important; }
+.fg-risk-veryhigh { border-left: 6px solid #ef4444 !important; }
+.fg-risk-low h2, .fg-risk-low h3 { color: #4ade80 !important; }
+.fg-risk-moderate h2, .fg-risk-moderate h3 { color: #facc15 !important; }
+.fg-risk-high h2, .fg-risk-high h3 { color: #fb923c !important; }
+.fg-risk-veryhigh h2, .fg-risk-veryhigh h3 { color: #f87171 !important; }
 </style>
 """
 
 LIGHT_CSS = """
 <style>
-.stApp { background: #f4f8fb; color: #1c2b3a; }
+.stApp { background: #eef4f9; color: #12283a; }
+.stApp p, .stApp li, .stApp span, .stApp div { color: #1c2b3a; }
+h1, h2, h3 { color: #0a2e47 !important; }
 .fg-header { background: linear-gradient(135deg, #0a3d62 0%, #0e6ea8 55%, #12a3c7 100%);
     padding: 26px 30px; border-radius: 16px; color: #fff; margin-bottom: 16px;
     box-shadow: 0 8px 24px rgba(10,61,98,.18); }
-.fg-header h1 { margin: 0; font-size: 2.1rem; letter-spacing: .5px; }
-.fg-header p { margin: 8px 0 0 0; opacity: .95; font-size: 1rem; }
+.fg-header h1 { margin: 0; font-size: 2.1rem; letter-spacing: .5px; color: #fff !important; }
+.fg-header p { margin: 8px 0 0 0; color: #eaf7ff; font-size: 1rem; }
 .fg-card { background: #ffffff; border: 1px solid #dbe7f0; border-radius: 14px;
     padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(10,61,98,.06); }
-.fg-demo { background: #fff8e1; border: 1px solid #ffe082; color: #7a5b00;
-    padding: 10px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
-.fg-note { background: #fff8e1; border-left: 4px solid #ffb300; color: #7a5b00;
-    padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
-.fg-footer { text-align: center; color: #6b7f90; font-size: .82rem; margin-top: 26px;
+.fg-card h3 { color: #0a2e47 !important; border-bottom: 3px solid #0e6ea8;
+    padding-bottom: 8px; }
+.fg-demo { background: #fbbf24; border: 1px solid #f59e0b; color: #1c1005;
+    padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: 700; }
+.fg-note { background: #fef3c7; border-left: 5px solid #d97706; color: #451a03;
+    padding: 12px 14px; border-radius: 8px; margin: 12px 0; font-weight: 600; }
+.fg-footer { text-align: center; color: #526b7d; font-size: .82rem; margin-top: 26px;
     padding-top: 14px; border-top: 1px solid #dbe7f0; }
 [data-testid="stMetric"] { background: #ffffff; border: 1px solid #dbe7f0;
+    border-top: 3px solid #0e6ea8;
     border-radius: 12px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(10,61,98,.05); }
+[data-testid="stMetricLabel"] { color: #3d6a86 !important; font-weight: 600; }
+[data-testid="stMetricValue"] { color: #0a2e47 !important; font-weight: 800; font-size: 1.9rem; }
+table.fg-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+table.fg-table th { background: #0b6ea6; color: #ffffff; text-align: left;
+    padding: 10px 12px; font-weight: 700; white-space: nowrap; }
+table.fg-table td { color: #12283a; padding: 10px 12px; border-bottom: 1px solid #dbe7f0;
+    word-break: normal; overflow-wrap: break-word; vertical-align: top; }
+table.fg-table tr:nth-child(even) td { background: #f4f8fb; }
+.fg-risk-low { border-left: 6px solid #16a34a !important; }
+.fg-risk-moderate { border-left: 6px solid #ca8a04 !important; }
+.fg-risk-high { border-left: 6px solid #ea580c !important; }
+.fg-risk-veryhigh { border-left: 6px solid #dc2626 !important; }
+.fg-risk-low h2, .fg-risk-low h3 { color: #15803d !important; }
+.fg-risk-moderate h2, .fg-risk-moderate h3 { color: #a16207 !important; }
+.fg-risk-high h2, .fg-risk-high h3 { color: #c2410c !important; }
+.fg-risk-veryhigh h2, .fg-risk-veryhigh h3 { color: #b91c1c !important; }
 </style>
 """
+
+def _html_table(rows, cols):
+    """Render rows as a styled HTML table (class fg-table).
+
+    Streamlit's st.table() breaks words mid-word in narrow phone
+    columns ("Indu s", "Tarbel a") and renders dim grey text on the
+    dark theme. The fg-table CSS keeps whole words, bright text and a
+    coloured header — pro look on mobile and desktop.
+    """
+    import html as _html
+    _th = "".join(f"<th>{_html.escape(str(c))}</th>" for c in cols)
+    _trs = []
+    for _r in rows:
+        _tds = "".join(
+            f"<td>{_html.escape('' if _r.get(c) is None else str(_r.get(c)))}</td>"
+            for c in cols)
+        _trs.append(f"<tr>{_tds}</tr>")
+    return f"<table class='fg-table'><thead><tr>{_th}</tr></thead><tbody>{''.join(_trs)}</tbody></table>"
+
 
 # ======================================================================
 #  MODEL INTEGRATION — REAL FloodGuard model + master dataset
@@ -1525,27 +1597,63 @@ with c3:
             pass
 
 # ---- Method 1 (easiest): find village by name — works for everyone ----
+def _norm_name(s):
+    """Normalize a place name for typo-tolerant matching: lowercase,
+    collapse repeated letters (Chutta -> Chuta, Chatta -> Chata) and
+    drop spaces/punctuation. Lets 'kot chuta' match 'Kot Chutta' even
+    though the data spells it with a double 't' — and lets a tehsil
+    name match even when its spelling differs from the village name."""
+    import re as _re
+    s = str(s).lower()
+    s = _re.sub(r"(.)\1+", r"\1", s)
+    s = _re.sub(r"[^a-z]", "", s)
+    return s
+
+
 st.markdown(f"**{T['village_search_title']}**")
 _vq = st.text_input(T["village_search_hint"], key="village_q",
                     placeholder="Warianwala")
 if _vq and len(_vq.strip()) >= 2:
     try:
         _vmaster = load_master()
-        _hits = _vmaster[_vmaster["village"].str.contains(
-            _vq.strip(), case=False, na=False)].head(20)
-        if len(_hits):
-            _opts = []
-            for _, _r in _hits.iterrows():
-                _area = _r.get("_district") or _r.get("_province") or ""
-                _area = str(_area).strip()
-                _opts.append(f"{_r['village']}" + (f" ({_area})" if _area and _area != "nan" else ""))
+        _qn = _norm_name(_vq.strip())
+        _vnorm = _vmaster["village"].astype(str).map(_norm_name)
+        _hits = _vmaster[_vnorm.str.contains(_qn, regex=False, na=False)].head(15)
+        _choices = []  # (label, lat, lon)
+        for _, _r in _hits.iterrows():
+            _area = _r.get("_district") or _r.get("_province") or ""
+            _area = str(_area).strip()
+            _label = f"{_r['village']}" + (f" ({_area})" if _area and _area != "nan" else "")
+            _choices.append((_label, float(_r["latitude"]), float(_r["longitude"])))
+        # Tehsil / district fallback: a tehsil is not a village, so the
+        # plain village search misses it ("Kot Chutta" is a tehsil in
+        # Dera Ghazi Khan). Match tehsil names too and use the centroid
+        # of that tehsil's villages as the check point, labelled honestly.
+        for _col in ("_tehsil", "_district"):
+            if _col in _vmaster.columns and len(_choices) < 20:
+                _tnorm = _vmaster[_col].fillna("").astype(str).map(_norm_name)
+                _tvals = sorted({str(v) for v in
+                                 _vmaster.loc[_tnorm.str.contains(_qn, regex=False, na=False), _col]
+                                 if str(v).strip() and str(v) != "nan"})
+                for _tv in _tvals[:5]:
+                    _sub = _vmaster[_vmaster[_col] == _tv]
+                    _clat = float(_sub["latitude"].mean())
+                    _clon = float(_sub["longitude"].mean())
+                    _dist = str(_sub["_district"].iloc[0]) if "_district" in _sub else ""
+                    _kind = "Tehsil" if _col == "_tehsil" else "District"
+                    _choices.append((
+                        f"🏛️ {_tv} — {_kind}"
+                        + (f", {_dist}" if _dist and _dist != "nan" else "")
+                        + f" · centre of {len(_sub)} villages",
+                        _clat, _clon))
+        if _choices:
+            _opts = [c[0] for c in _choices]
             _pick = st.selectbox(T["village_search_pick"], _opts)
             _scol1, _scol2 = st.columns([1, 3])
             with _scol1:
                 if st.button(T["village_search_go"], key="village_go"):
-                    _row = _hits.iloc[_opts.index(_pick)]
-                    apply_gps_coords(float(_row["latitude"]),
-                                     float(_row["longitude"]), T)
+                    _lat, _lon = _choices[_opts.index(_pick)][1:]
+                    apply_gps_coords(_lat, _lon, T)
                     st.rerun()
         else:
             st.info(T["village_search_none"])
@@ -1895,14 +2003,17 @@ if result:
     b = rv["ffd_bulletin"]
     if b.get("status") == "ok":
         st.subheader(f'FFD — {b["meta"].get("title", "")} ({b["meta"].get("dated", "")})')
-        st.table([{"River": k, "Status": v} for k, v in b["levels"].items()])
+        st.markdown(_html_table(
+            [{"River": k, "Status": v} for k, v in b["levels"].items()],
+            ["River", "Status"]), unsafe_allow_html=True)
     else:
         st.warning(T["river_ffd_unavailable"])
     st.subheader("GloFAS " + T["river_discharge"])
     rows_r = [{"River": g["river"], "Site": g["site"],
                "Today (m³/s)": g["discharge_today_m3s"] if g["discharge_today_m3s"] else "—",
                "Note": g["note"]} for g in rv["glofas"]]
-    st.table(rows_r)
+    st.markdown(_html_table(rows_r, ["River", "Site", "Today (m³/s)", "Note"]),
+                unsafe_allow_html=True)
     st.caption(rv["disclaimer"])
     st.markdown("</div>", unsafe_allow_html=True)
 
