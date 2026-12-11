@@ -518,6 +518,69 @@ def model_kind():
     return None
 
 
+# The 2026 model file is stored in Git LFS on GitHub (blob is a ~133-byte
+# pointer; the real file is 31,200,905 bytes). Streamlit Cloud clones
+# WITHOUT LFS smudging, so the deployed file is the pointer and
+# joblib.load() fails — the live "model file could not be loaded" bug.
+# Proven 11 Dec 2026 17:51 PKT: raw.githubusercontent.com returns the
+# pointer text, while media.githubusercontent.com serves the real pickle
+# (first bytes are the sklearn RandomForest pickle; it loads with 0
+# warnings under sklearn 1.9.1 / numpy 2.3.3). So when the deployed file
+# is a pointer, download the real file once per boot from the media URL.
+MODEL2026_URL = (
+    "https://media.githubusercontent.com/media/"
+    "hasankhan62742-beep/FloodGuard-Ai-pro/main/"
+    "floodguard_model_2026.joblib"
+)
+
+
+def _is_lfs_pointer(path):
+    """True if the file is a Git LFS pointer instead of a real pickle."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(200)
+        return head.startswith(b"version https://git-lfs.github.com/spec/v1")
+    except Exception:
+        return False
+
+
+def _download_real_model(path):
+    """Replace an LFS pointer file with the real model from GitHub's
+    media endpoint. Returns True on success (file > 1 MB and a pickle)."""
+    try:
+        resp = requests.get(MODEL2026_URL, timeout=180, stream=True)
+        resp.raise_for_status()
+        tmp = path + ".download"
+        size = 0
+        with open(tmp, "wb") as f:
+            for chunk in resp.iter_content(chunk_size=1 << 20):
+                if chunk:
+                    f.write(chunk)
+                    size += len(chunk)
+        with open(tmp, "rb") as f:
+            magic = f.read(1)
+        if size < 1_000_000 or magic != b"\x80":
+            print(
+                f"load_model: downloaded model failed checks "
+                f"(size={size}, magic={magic!r})",
+                flush=True,
+            )
+            try:
+                os.remove(tmp)
+            except Exception:
+                pass
+            return False
+        os.replace(tmp, path)
+        print(f"load_model: downloaded real model ({size} bytes)", flush=True)
+        return True
+    except Exception as ex:
+        print(
+            f"load_model: model download failed: {type(ex).__name__}: {ex}",
+            flush=True,
+        )
+        return False
+
+
 @st.cache_resource
 def load_model():
     """Load the trained RandomForest. Priority: 2026 national model ->
@@ -533,15 +596,21 @@ def load_model():
     if kind is None:
         return None
     path = MODEL2026_PATH if kind == "2026" else MODEL_PATH
+    if kind == "2026" and _is_lfs_pointer(path):
+        print(f"load_model: {path} is a Git LFS pointer, downloading real model",
+              flush=True)
+        if not _download_real_model(path):
+            return None
     try:
         model = joblib.load(path)
         # Sanity: a real sklearn model must expose predict_proba.
         if not hasattr(model, "predict_proba"):
-            print(f"load_model: {path} loaded but has no predict_proba")
+            print(f"load_model: {path} loaded but has no predict_proba", flush=True)
             return None
         return model
     except Exception as ex:
-        print(f"load_model: failed to load {path}: {type(ex).__name__}: {ex}")
+        print(f"load_model: failed to load {path}: {type(ex).__name__}: {ex}",
+              flush=True)
         return None
 
 
