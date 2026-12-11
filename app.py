@@ -1662,12 +1662,16 @@ if _vq and len(_vq.strip()) >= 2:
         if _choices:
             _opts = [c[0] for c in _choices]
             _pick = st.selectbox(T["village_search_pick"], _opts)
-            _scol1, _scol2 = st.columns([1, 3])
-            with _scol1:
-                if st.button(T["village_search_go"], key="village_go"):
-                    _lat, _lon = _choices[_opts.index(_pick)][1:]
-                    apply_gps_coords(_lat, _lon, T)
-                    st.rerun()
+            # Big, full-width, clearly-labelled button (user feedback 11 Dec
+            # 2026): the old small button in a narrow column was easy to
+            # miss on a phone. The chosen place is named in the label so
+            # it is obvious what the tap will do.
+            if st.button(f"{T['village_search_go']} — {_pick}",
+                         key="village_go", type="primary",
+                         use_container_width=True):
+                _lat, _lon = _choices[_opts.index(_pick)][1:]
+                apply_gps_coords(_lat, _lon, T)
+                st.rerun()
         else:
             st.info(T["village_search_none"])
     except Exception:
@@ -2219,10 +2223,38 @@ if result:
         st.markdown("</div>", unsafe_allow_html=True)
 
         # A6 — Saraiki + Punjabi, voice-first
+        # HONESTY (user, 11 Dec 2026): the old code ALWAYS showed the
+        # high-risk lines, even for a low-risk village — false news.
+        # Now the lines match the real band of THIS place, and the
+        # river line shows the nearest gauge's live modelled discharge.
+        _band6, _sr6, _pb6, _leave6 = fg_features.regional_lines_for_prob(
+            result["prob"])
         st.markdown(f'<div class="fg-card"><h3 style="margin-top:0">🗣️ سرائیکی / پنجابی — Saraiki &amp; Punjabi</h3>',
                     unsafe_allow_html=True)
-        st.write("**Saraiki:** " + fg_features.SARAIKI_LINES["high_risk"])
-        st.write("**Punjabi:** " + fg_features.PUNJABI_LINES["high_risk"])
+        st.write(f"**{T['risk_model']} — {_band6} ({result['prob']:.0f}%)**")
+        st.write("**Saraiki:** " + _sr6)
+        st.write("**Punjabi:** " + _pb6)
+        if _leave6:
+            st.write("**Saraiki:** " + fg_features.SARAIKI_LINES["leave"])
+            st.write("**Punjabi:** " + fg_features.PUNJABI_LINES["leave"])
+        st.write("**مدد / Help:** " + fg_features.SARAIKI_LINES["help"])
+        try:
+            _rv6 = cached_rivers()
+            _best6, _bd6 = None, None
+            for _g in _rv6.get("glofas", []):
+                _d6 = ((float(_g.get("lat", 0)) - result["lat"]) ** 2
+                       + (float(_g.get("lon", 0)) - result["lon"]) ** 2) ** 0.5
+                if _bd6 is None or _d6 < _bd6:
+                    _best6, _bd6 = _g, _d6
+            if _best6 is not None:
+                _q6 = _best6.get("discharge_today_m3s")
+                _q6s = f"{_q6} m³/s" if _q6 is not None else "— (not available right now)"
+                st.caption(f"🌊 Nearest river: {_best6.get('river')} "
+                           f"({_best6.get('site')}) — today {_q6s} · "
+                           f"GloFAS modelled discharge, {result['time']}. "
+                           f"Not a live gauge reading.")
+        except Exception:
+            pass
         st.caption("Saraiki/Punjabi text is shown in Urdu script and read in the Urdu voice — "
                    "gTTS has no reliable Saraiki/Punjabi voice. Human-recorded clips are the planned upgrade.")
         st.markdown("</div>", unsafe_allow_html=True)

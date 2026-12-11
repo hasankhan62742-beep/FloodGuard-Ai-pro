@@ -99,16 +99,39 @@ CHECKLISTS = {
 
 # Saraiki / Punjabi (A6) — short, high-impact lines in Urdu script.
 # Read in the Urdu voice; human-recorded clips are the planned upgrade.
+# HONESTY RULE (user, 11 Dec 2026): the line shown MUST match the real
+# risk band of the checked place — never show the high-risk line when the
+# risk is low. The "leave" line is conditional ("if you see water
+# rising…"), never a claim that water is rising right now. River levels
+# are read from live GloFAS data, never invented.
 SARAIKI_LINES = {
+    "low_risk": "تہاڈے گراں دا سیلاب دا خطرہ گھٹ اے۔ پھر وی سرکاری الرٹ تے نظر رکھو، تے دریا دا پانی ودھے تے تیار رہو۔",
+    "moderate_risk": "تہاڈے گراں دا سیلاب دا خطرہ درمیانہ اے۔ سامان تے مویشی اُچی جاہ تے رکھو، تے سرکاری الرٹ سُنڑدے رہو۔",
     "high_risk": "تہاڈے گراں دا سیلاب دا خطرہ ودھ اے۔ مویشی اج ای اُچی جاہ تے لے ونجو، تے پانی ودھن توں پہلاں نکل ونجو۔",
-    "leave": "پانی تیزی نال ودھدا پئے تے جلدی اُچی جاہ تے چلے ونجو۔ بہندے پانی نوں پیدل پار نہ کرو۔",
+    "leave": "اگر پانی ودھدا ڈسے تے جلدی اُچی جاہ تے چلے ونجو۔ بہندے پانی نوں پیدل پار نہ کرو۔",
     "help": "مدد چاہیدی اے تے Rescue 1122 تے کال کرو۔ PDMA پنجاب: 1129۔",
 }
 PUNJABI_LINES = {
+    "low_risk": "تہاڈے پنڈ دا ہڑھ دا خطرہ گھٹ اے۔ پھر وی سرکاری الرٹ تے نظر رکھو، تے دریا دا پانی ودھے تے تیار رہو۔",
+    "moderate_risk": "تہاڈے پنڈ دا ہڑھ دا خطرہ درمیانہ اے۔ سامان تے ڈنگر اُچی تھاں تے رکھو، تے سرکاری الرٹ سُنڑدے رہو۔",
     "high_risk": "تہاڈے پنڈ دا ہڑھ دا خطرہ ودھ اے۔ ڈنگر اج ای اُچی تھاں تے لے جاؤ، تے پانی ودھن توں پہلاں نکل جاؤ۔",
-    "leave": "پانی تیزی نال ودھ رہیا اے تے جلدی اُچی تھاں تے چلے جاؤ۔ وہندے پانی نوں پیدل پار نہ کرو۔",
+    "leave": "اگر پانی ودھدا دسے تے جلدی اُچی تھاں تے چلے جاؤ۔ وہندے پانی نوں پیدل پار نہ کرو۔",
     "help": "مدد چاہیدی اے تے Rescue 1122 تے کال کرو۔ PDMA پنجاب: 1129۔",
 }
+
+
+def regional_lines_for_prob(prob):
+    """Band-matched Saraiki/Punjabi lines for a probability.
+
+    Returns (band, saraiki_line, punjabi_line, show_leave): the line
+    always matches the real band — Low shows the low line, never the
+    high line. The conditional 'leave' advice shows only for High /
+    Very High bands.
+    """
+    band = band_for_prob(prob)
+    key = {"Low": "low_risk", "Moderate": "moderate_risk",
+           "High": "high_risk", "Very High": "high_risk"}[band]
+    return band, SARAIKI_LINES[key], PUNJABI_LINES[key], band in ("High", "Very High")
 
 
 def band_for_prob(prob):
