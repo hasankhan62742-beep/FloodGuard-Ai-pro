@@ -1,1 +1,7 @@
-*.joblib filter=lfs diff=lfs merge=lfs -text
+# FloodGuard AI Pro — .gitattributes (11 Dec 2026)
+# The model file is deliberately NOT in Git LFS any more. Streamlit Cloud
+# does not reliably pull LFS objects, so the deployed file was a ~130-byte
+# pointer and joblib.load() failed — the live "model file not found" bug.
+# The real floodguard_model_2026.joblib (7.2 MB local) is committed
+# directly; it is well under GitHub's 100 MB file limit.
+# (This file replaces the old line: *.joblib filter=lfs diff=lfs merge=lfs -text)

@@ -121,8 +121,16 @@ def subscribe_alert(name, contact, lat, lon, village="", lang="en"):
         w = csv.DictWriter(f, fieldnames=_CSV_FIELDS)
         w.writeheader()
         w.writerows(rows)
-    return True, ("Subscription updated." if updated
-                  else "Subscribed! You will be alerted when flood risk is high.")
+    # Honest wording (11 Dec 2026): on Streamlit Cloud this CSV is
+    # ephemeral (wiped on reboot/redeploy) and alerts are only sent if
+    # CallMeBot/SMTP secrets are configured. Never promise delivery.
+    return True, ("Subscription updated (saved on this server only — "
+                  "alerts are sent only if WhatsApp/email sending is "
+                  "configured; see ALERTS_SETUP.md)." if updated
+                  else "Saved on this server only. You will be alerted "
+                  "only if WhatsApp/email sending is configured "
+                  "(CALLMEBOT_APIKEY / SMTP secrets) — otherwise this "
+                  "subscription does nothing. See ALERTS_SETUP.md.")
 
 
 def load_subscribers():

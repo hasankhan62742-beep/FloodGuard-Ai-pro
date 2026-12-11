@@ -1,0 +1,35 @@
+# FloodGuard AI Pro — PINNED requirements (updated 11 Dec 2026, NOT YET LIVE-VERIFIED)
+# Why pinned: the live outage was caused by unpinned requirements letting
+# Streamlit Cloud install a new scikit-learn / numpy that could not
+# unpickle a model saved on 2 Oct 2026. Do NOT deploy with `>=` again.
+#
+# WARNING FIX (13:07 PKT, 11 Dec 2026): the model was actually saved with
+# scikit-learn 1.9.1 — proven by the InconsistentVersionWarning when
+# loading it under 1.5.1 ("Trying to unpickle estimator ... from version
+# 1.9.1 when using version 1.5.1"). The old pins below (1.5.1 / numpy
+# 1.26.4) are WRONG and cause that warning. The correct pins are
+# scikit-learn==1.9.1, numpy==2.2.2 (NOT numpy 2.5.5 — that version
+# raises a DeprecationWarning on joblib array shape), joblib==1.5.2,
+# pandas==2.3.3. These MUST still be verified by loading
+# floodguard_model_2026.joblib in a clean venv before shipping. If the
+# load fails on these pins, retrain/save the model with the pinned
+# versions instead of loosening the pins.
+streamlit==1.37.1
+folium==0.15.0
+streamlit-folium==0.18.0
+plotly==5.22.0
+pandas==2.3.3
+numpy==2.2.2
+joblib==1.5.2
+requests==2.32.3
+fpdf2==2.7.8
+scikit-learn==1.9.1
+streamlit-autorefresh==1.0.1
+pillow==10.4.0
+gtts==2.5.1
+pypdf==4.3.1
+# Benchmark-only (not needed by the Streamlit app itself):
+# xgboost==2.1.1
+# lightgbm==4.5.0
+# catboost==1.2.7
+# shap==0.46.0
