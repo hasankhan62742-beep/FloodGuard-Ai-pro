@@ -429,7 +429,15 @@ STRINGS = {
 DARK_CSS = """
 <style>
 .stApp { background: linear-gradient(180deg, #04101d 0%, #072238 100%); color: #f2f8fc; }
-.stApp p, .stApp li, .stApp span, .stApp div { color: #eaf4fa; }
+.stApp p, .stApp li, .stApp span { color: #eaf4fa; }
+/* NOTE: never put `.stApp div` in the blanket colour rule — its
+specificity (0,1,1) beats .fg-note/.fg-demo (0,1,0) and turns banner
+text pale-on-pale. Banner text is forced dark below. */
+.fg-note, .fg-note *, .fg-demo, .fg-demo * { color: #1c1005 !important; }
+[data-testid="stButton"] > button { background: #0b6ea6 !important; color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,.35) !important; font-weight: 600; }
+section[data-testid="stSidebar"] [data-testid="stButton"] > button {
+    background: #0b6ea6 !important; color: #ffffff !important; }
 h1, h2, h3 { color: #ffffff !important; }
 .fg-header { background: linear-gradient(135deg, #063a5e 0%, #0b6ea6 55%, #0aa5c2 100%);
     padding: 26px 30px; border-radius: 16px; color: #fff; margin-bottom: 16px;
@@ -477,7 +485,12 @@ table.fg-table tr:nth-child(even) td { background: rgba(255,255,255,.05); }
 LIGHT_CSS = """
 <style>
 .stApp { background: #eef4f9; color: #12283a; }
-.stApp p, .stApp li, .stApp span, .stApp div { color: #1c2b3a; }
+.stApp p, .stApp li, .stApp span { color: #1c2b3a; }
+/* Same specificity rule as dark theme: no `.stApp div` blanket colour. */
+.fg-note, .fg-note * { color: #451a03 !important; }
+.fg-demo, .fg-demo * { color: #1c1005 !important; }
+[data-testid="stButton"] > button { background: #0b6ea6 !important; color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,.35) !important; font-weight: 600; }
 h1, h2, h3 { color: #0a2e47 !important; }
 .fg-header { background: linear-gradient(135deg, #0a3d62 0%, #0e6ea8 55%, #12a3c7 100%);
     padding: 26px 30px; border-radius: 16px; color: #fff; margin-bottom: 16px;
