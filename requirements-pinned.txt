@@ -15,7 +15,10 @@
 # load fails on these pins, retrain/save the model with the pinned
 # versions instead of loosening the pins.
 streamlit==1.37.1
-folium==0.15.0
+# folium 0.15.0 CONFLICTS with streamlit-folium 0.18.0 (requires folium!=0.15.0)
+# — pip ResolutionImpossible broke the Streamlit Cloud install and crashed
+# the live app. Fixed 11 Dec 2026 16:56 PKT.
+folium==0.14.0
 streamlit-folium==0.18.0
 plotly==5.22.0
 pandas==2.3.3

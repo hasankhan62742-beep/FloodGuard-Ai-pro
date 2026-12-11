@@ -12,7 +12,11 @@
 # imported anywhere in the code (gps_button_component.py is custom) —
 # it has been dropped.
 streamlit==1.37.1
-folium==0.15.0
+# folium 0.15.0 CONFLICTS with streamlit-folium 0.18.0 (it requires
+# folium!=0.15.0) — pip ResolutionImpossible, Streamlit Cloud could not
+# install requirements and the app crashed on load ("Oh no. Error running
+# app."). Fixed 11 Dec 2026 16:56 PKT: folium 0.14.0 is compatible.
+folium==0.14.0
 streamlit-folium==0.18.0
 plotly==5.22.0
 pandas==2.3.3
