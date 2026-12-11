@@ -11,7 +11,16 @@
 # streamlit-geolocation was in the old GitHub requirements but is NOT
 # imported anywhere in the code (gps_button_component.py is custom) —
 # it has been dropped.
-streamlit==1.37.1
+# 17:44 PKT 11 Dec 2026: Streamlit Cloud runs Python 3.14.11 and
+# runtime.txt (python-3.12) was NOT picked up on reboot, so pins MUST
+# have cp314 wheels: numpy 2.2.2 and Pillow 10.4.0 have NONE (source
+# build fails: Pillow needs zlib headers; numpy metadata stuck 10+ min).
+# numpy 2.3.3 and Pillow 11.3.0 DO have cp314 manylinux wheels.
+# sklearn 1.9.1, pandas 2.3.3, scipy also have cp314 wheels.
+# BUT streamlit 1.37.1 requires pillow<11, so Pillow 11.3.0 conflicts
+# with it. streamlit 1.49.0 allows pillow<12 — tested locally 11 Dec 2026
+# with AppTest: NO exception, "2026 national model active", no DEMO warning.
+streamlit==1.49.0
 # folium 0.15.0 CONFLICTS with streamlit-folium 0.18.0 (it requires
 # folium!=0.15.0) — pip ResolutionImpossible, Streamlit Cloud could not
 # install requirements and the app crashed on load ("Oh no. Error running
@@ -20,12 +29,12 @@ folium==0.14.0
 streamlit-folium==0.18.0
 plotly==5.22.0
 pandas==2.3.3
-numpy==2.2.2
+numpy==2.3.3
 joblib==1.5.2
 requests==2.32.3
 fpdf2==2.7.8
 scikit-learn==1.9.1
+pillow==11.3.0
 streamlit-autorefresh==1.0.1
-pillow==10.4.0
 gtts==2.5.1
 pypdf==4.3.1

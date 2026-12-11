@@ -8,13 +8,23 @@
 # loading it under 1.5.1 ("Trying to unpickle estimator ... from version
 # 1.9.1 when using version 1.5.1"). The old pins below (1.5.1 / numpy
 # 1.26.4) are WRONG and cause that warning. The correct pins are
-# scikit-learn==1.9.1, numpy==2.2.2 (NOT numpy 2.5.5 — that version
+# scikit-learn==1.9.1, numpy==2.3.3 (NOT numpy 2.5.5 — that version
 # raises a DeprecationWarning on joblib array shape), joblib==1.5.2,
 # pandas==2.3.3. These MUST still be verified by loading
 # floodguard_model_2026.joblib in a clean venv before shipping. If the
 # load fails on these pins, retrain/save the model with the pinned
 # versions instead of loosening the pins.
-streamlit==1.37.1
+# 17:44 PKT 11 Dec 2026: Streamlit Cloud runs Python 3.14.11; numpy 2.2.2
+# and Pillow 10.4.0 have NO cp314 wheels (source build fails / stuck).
+# numpy 2.3.3 and Pillow 11.3.0 DO have cp314 wheels.
+# pandas==2.3.3. These MUST still be verified by loading
+# floodguard_model_2026.joblib in a clean venv before shipping. If the
+# load fails on these pins, retrain/save the model with the pinned
+# versions instead of loosening the pins.
+# streamlit 1.37.1 requires pillow<11, so it conflicts with Pillow 11.3.0
+# (needed for Python 3.14 wheels). streamlit 1.49.0 allows pillow<12.
+# Tested locally 11 Dec 2026 with AppTest: NO exception.
+streamlit==1.49.0
 # folium 0.15.0 CONFLICTS with streamlit-folium 0.18.0 (requires folium!=0.15.0)
 # — pip ResolutionImpossible broke the Streamlit Cloud install and crashed
 # the live app. Fixed 11 Dec 2026 16:56 PKT.
@@ -22,13 +32,13 @@ folium==0.14.0
 streamlit-folium==0.18.0
 plotly==5.22.0
 pandas==2.3.3
-numpy==2.2.2
+numpy==2.3.3
 joblib==1.5.2
 requests==2.32.3
 fpdf2==2.7.8
 scikit-learn==1.9.1
 streamlit-autorefresh==1.0.1
-pillow==10.4.0
+pillow==11.3.0
 gtts==2.5.1
 pypdf==4.3.1
 # Benchmark-only (not needed by the Streamlit app itself):
